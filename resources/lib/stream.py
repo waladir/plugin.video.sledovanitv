@@ -9,7 +9,7 @@ import time
 
 from resources.lib.session import Session
 from resources.lib.channels import Channels
-from resources.lib.api import call_api
+from resources.lib.api import call_api, call_graphql
 from resources.lib.epg import get_epg_date, kodi_version
 from resources.lib.utils import display_message, display_dialog_pin, stream_caps
 
@@ -91,3 +91,20 @@ def play_catchup(id, start_ts, end_ts):
     else:
         play_stream(channelKey=id, epgId=None)
 
+def play_vod_stream(id):
+    """Přehrávní VOD streamu"""
+    variables = {'id': id, 'quality': 40, 'format': 'm3u8', 'capabilities': 'h265,adaptive', 'drmType': '', 'overrun': True}
+    data = call_graphql(operationName='StreamQuery', variables=variables, PHPSESSID=Session().sessionid)
+    url = data.get('stream', '').get('url', '')
+    if not url:
+        display_message('Problém při přehrání')
+        xbmcplugin.setResolvedUrl(int(sys.argv[1]), False, xbmcgui.ListItem())
+        return
+    list_item = xbmcgui.ListItem(path=url)
+    prop = list_item.setProperty
+    prop('inputstream', 'inputstream.adaptive')
+    if kodi_version < 21: # od Kodi 21 deprecated, typ manifestu se detekuje automaticky
+        prop('inputstream.adaptive.manifest_type', 'hls')
+    list_item.setMimeType('application/vnd.apple.mpegurl')
+    list_item.setContentLookup(False)
+    xbmcplugin.setResolvedUrl(int(sys.argv[1]), True, list_item)

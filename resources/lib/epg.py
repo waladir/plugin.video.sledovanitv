@@ -36,7 +36,7 @@ def get_live_epg():
 def get_epg_date(channelKey, date, duration = 1440):
     epg = {}
     session = Session()
-    params = {'time': date, 'duration' : str(duration), 'detail' : 'description,poster,backdrop', 'backdropSize' : '1280', 'posterSize' : '234', 'PHPSESSID' : session.sessionid}    
+    params = {'time': date, 'duration': str(duration), 'detail': 'description,poster,backdrop', 'backdropSize': '1280', 'posterSize': '234', 'PHPSESSID': session.sessionid}    
     if channelKey is not None:
         params['channels'] = channelKey
     data = call_api(api = 'epg', data = params)
@@ -60,7 +60,7 @@ def get_epg_date(channelKey, date, duration = 1440):
                         key = channel + ';' + str(start)
                     else:
                         key = start
-                    epg.update({ key : { 'epgId' : epgId, 'start' : start, 'end' : end, 'duration' : duration, 'title' : title, 'description' : description, 'year' : year, 'poster' : poster, 'backdrop' : backdrop }})
+                    epg.update({ key: {'epgId': epgId, 'start': start, 'end': end, 'duration': duration, 'title': title, 'description': description, 'year': year, 'poster': poster, 'backdrop': backdrop}})
     return epg    
 
 def epg_listitem(list_item, epg, icon):

@@ -12,7 +12,8 @@ from resources.lib.utils import get_url, check_settings
 from resources.lib.live import list_live
 from resources.lib.archive import list_archive, list_archive_days, list_program
 from resources.lib.iptvsc import generate_playlist, generate_epg, iptv_sc_rec
-from resources.lib.stream import play_stream, play_recording, play_catchup
+from resources.lib.stream import play_stream, play_recording, play_catchup, play_vod_stream
+from resources.lib.vod import list_categories, list_category, list_series
 from resources.lib.channels import Channels, manage_channels, list_channels_list_backups, list_channels_edit, edit_channel, delete_channel, change_channels_numbers
 from resources.lib.channels import list_channels_groups, add_channel_group, edit_channel_group, edit_channel_group_list_channels, edit_channel_group_add_channel, edit_channel_group_add_all_channels, edit_channel_group_delete_channel, select_channel_group, delete_channel_group
 from resources.lib.recordings import list_recordings, delete_recording, list_planning_recordings, list_rec_days, future_program, add_recording
@@ -32,6 +33,7 @@ def main_menu():
         ('Živé vysílání', 'list_live', 'livetv.png'),
         ('Archiv', 'list_archive', 'archive.png'),
         ('Nahrávky', 'list_recordings', 'recordings.png'),
+        ('Videotéka', 'list_categories', 'categories.png'),
         ('Vyhledávání', 'list_search', 'search.png'),
     ]
     if addon.getSetting('hide_settings_menu') != 'true':
@@ -74,6 +76,13 @@ def router(paramstring):
     elif action == 'list_rec_days':
         list_rec_days(params.get('id'), params.get('label'))
 
+    elif action == 'list_categories':
+        list_categories(params.get('label'))
+    elif action == 'list_category':
+        list_category(params.get('id'), params.get('label'))
+    elif action == 'list_series':
+        list_series(params.get('id'), params.get('label'))
+
     elif action == 'list_search':
         list_search(params.get('label'))
     elif action == 'program_search':
@@ -85,7 +94,8 @@ def router(paramstring):
         play_stream(params.get('channelKey'), params.get('epgId'), 'fromstart' in params)
     elif action == 'play_recording':
         play_recording(params.get('recordId'))
-
+    elif action == 'play_vod_stream':
+        play_vod_stream(params.get('id'))
 
     elif action == 'list_profiles':
         list_profiles(params.get('label'))                      

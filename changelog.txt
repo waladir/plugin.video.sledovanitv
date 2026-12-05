@@ -1,3 +1,6 @@
+v1.0.4 (5.12.2026)
+- přidání videotéky
+
 v1.0.3 (26.11.2026)
 - oprava aktualizace kanálů
 - přidání zobrazení zařízení s možností odstranění
