@@ -14,6 +14,9 @@ nebo pokud přestane fungovat, hodnotu aktualizujte. Jde o citlivý přihlašova
 údaj uložený lokálně v nastavení Kodi; nesdílejte ho ani související stream URL.
 </p>
 <p>
+v1.0.5 (7.12.2026)<br>
+- přidání podpory pro tfm.sk (od jose1711)<br><br>
+
 v1.0.4 (5.12.2026)<br>
 - přidání videotéky<br><br>
 
@@ -28,7 +31,4 @@ v1.0.2 (25.11.2026)<br>
 v1.0.1 (23.11.2026)<br>
 - maskování citlivých údajů při zapnutém logování<br>
 - úprava URL na fórum<br><br>
-
-v1.0.0 (22.11.2026)<br>
-- první verze doplňku<br><br>
 </p>

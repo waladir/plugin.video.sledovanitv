@@ -1,5 +1,6 @@
 ﻿# -*- coding: utf-8 -*-
 import xbmcaddon
+from resources.lib.provider import is_tfm
 
 from urllib.request import urlopen, Request
 from urllib.parse import quote, urlencode
@@ -24,7 +25,7 @@ def call_api(api, data, method = 'GET', PHPSESSID = ''):
     if api.startswith('https'):
         url = api
     else:
-        url = API_URL + api
+        url = ('https://itv.tfm.sk/api/' if is_tfm() else API_URL) + api
     addon = xbmcaddon.Addon()
     if data and method == 'GET':
         url = url + '?' + urlencode(data, quote_via=quote)

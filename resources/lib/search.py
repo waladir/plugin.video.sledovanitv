@@ -5,10 +5,7 @@ import xbmc
 import xbmcgui
 import xbmcplugin
 import xbmcaddon
-try:
-    from xbmcvfs import translatePath
-except ImportError:
-    from xbmc import translatePath
+from resources.lib.provider import data_directory
     
 from urllib.parse import quote  
 from datetime import datetime
@@ -118,7 +115,5 @@ def delete_search(query):
 
 def _get_history_file():
     """Vrací jméno souboru s historií vyhledávání"""
-    addon = xbmcaddon.Addon()
-    path = translatePath(addon.getAddonInfo('profile'))
-    if not os.path.exists(path): os.makedirs(path)
+    path = data_directory()
     return os.path.join(path, 'search_history.txt')

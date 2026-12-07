@@ -2,6 +2,7 @@
 import sys
 import xbmc
 import xbmcaddon
+from resources.lib.provider import account_key
 import time
 from resources.lib.iptvsc import generate_epg
 
@@ -28,8 +29,8 @@ while not monitor.abortRequested():
         if monitor.waitForAbort(3):
             break
         addon = xbmcaddon.Addon()
-        user = addon.getSetting('username')
-        pwd = addon.getSetting('password')
+        user = addon.getSetting(account_key('username'))
+        pwd = addon.getSetting(account_key('password'))
         autogen = addon.getSetting('autogen') == 'true'
         if user and pwd and autogen:
             try:

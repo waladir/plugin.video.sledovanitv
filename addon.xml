@@ -1,4 +1,4 @@
-﻿<addon id="plugin.video.sledovanitv" name="SledováníTV" provider-name="waladir" version="1.0.4">
+﻿<addon id="plugin.video.sledovanitv" name="SledováníTV" provider-name="waladir" version="1.0.5">
   <requires>
     <import addon="xbmc.python" version="3.0.0"/>
     <import addon="inputstream.adaptive" version="19.0.0"/>
@@ -41,6 +41,9 @@ Další informace a podporu najdete na fóru www.xbmc-kodi.cz (https://www.xbmc-
     <platform>all</platform>
     <source>https://github.com/waladir/plugin.video.sledovanitv</source>
     <news>
+v1.0.5 (7.12.2026)
+- přidání podpory pro tfm.sk (od jose1711)
+
 v1.0.4 (5.12.2026)
 - přidání videotéky 
 
@@ -55,9 +58,6 @@ v1.0.2 (25.11.2026)
 v1.0.1 (22.11.2026)
 - maskování citlivých údajů při zapnutém logování
 - úprava URL na fórum
-
-v1.0.0 (22.11.2026)
-- první verze doplňku
     </news>
     <assets>
       <icon>icon.png</icon>

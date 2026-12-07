@@ -5,6 +5,7 @@ import xbmc
 import xbmcaddon
 import xbmcgui
 import uuid
+from resources.lib.provider import account_key, data_directory, is_tfm
 
 from xbmcvfs import translatePath
 
@@ -22,9 +23,9 @@ addon = xbmcaddon.Addon()
 
 def check_settings():
     """Kontroluje jestli jsou vyplněné přihlašovací údaje v nastavení doplňku"""    
-    if not addon.getSetting('deviceid'):
+    if not is_tfm() and not addon.getSetting('deviceid'):
         addon.setSetting('deviceid', str(uuid.uuid4()))
-    if not addon.getSetting('username') or not addon.getSetting('password') or not addon.getSetting('deviceid'):
+    if not addon.getSetting(account_key('username')) or not addon.getSetting(account_key('password')):
         display_message('V nastavení je nutné mít vyplněné všechny přihlašovací údaje')
         sys.exit()
 
@@ -133,14 +134,12 @@ def display_dialog_pin():
 class Settings:
     def __init__(self):
         self.addon = xbmcaddon.Addon()
-        self.addon_userdata_dir = translatePath(path = self.addon.getAddonInfo('profile'))
-        if not os.path.exists(self.addon_userdata_dir):
-            os.makedirs(self.addon_userdata_dir)
+        self.addon_userdata_dir = data_directory()
 
     @property
     def is_settings_ok(self):
         """Kontroluje nastavení doplňku"""
-        if not self.addon.getSetting('username') or not self.addon.getSetting('password'):
+        if not self.addon.getSetting(account_key('username')) or not self.addon.getSetting(account_key('password')):
             display_message('V nastavení je nutné mít vyplněné přihlašovací údaje')
             return False
         return True

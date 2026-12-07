@@ -5,6 +5,8 @@ import xbmcaddon
 import json
 import time
 import uuid
+import hashlib
+from resources.lib.provider import account_key, is_tfm
 
 from resources.lib.api import call_api
 from resources.lib.utils import Settings, display_message
@@ -22,20 +24,33 @@ class Session:
         addon = xbmcaddon.Addon()
         mac_num = hex(uuid.getnode()).replace('0x', '').upper()
         mac = ':'.join(mac_num[i : i + 2] for i in range(0, 11, 2))
-        data = call_api(api='create-pairing', data={'username': addon.getSetting("username"), 'password': addon.getSetting("password"), 'type': 'xbmc', 'product' : 'Kodi', 'serial' : mac})
+        params = {'username': addon.getSetting(account_key('username')),
+                  'password': addon.getSetting(account_key('password')),
+                  'type': 'xbmc', 'product': 'Kodi', 'serial': mac}
+        if is_tfm():
+            params.update(type='androidportable', unit='tfm', checkLimit='1',
+                          serial=hashlib.sha256(mac.encode()).hexdigest())
+        data = call_api(api='create-pairing', data=params)
         if 'err' in data or data.get('status', 0) != 1:
             display_message('Problém při párování')
             sys.exit()
         else:
-            addon.setSetting(id='deviceid', value=str(data["deviceId"]))
-            addon.setSetting(id='devicepassword', value=str(data["password"]))
+            addon.setSetting(id=account_key('deviceid'), value=str(data["deviceId"]))
+            addon.setSetting(id=account_key('devicepassword'), value=str(data["password"]))
             self.create_session(after_pair=True)
 
     def create_session(self, after_pair=False):
         """Nové přihlášení"""
         addon = xbmcaddon.Addon()
-        if addon.getSetting('deviceid') and addon.getSetting('devicepassword'):
-            data = call_api(api='device-login', data={'deviceId': addon.getSetting('deviceid'), 'password': addon.getSetting("devicepassword"), 'version' : '3.2.004', 'land' : 'cz', 'unit' : 'default'})
+        params = {'deviceId': addon.getSetting(account_key('deviceid')),
+                  'password': addon.getSetting(account_key('devicepassword')),
+                  'version': '3.2.004'}
+        if params['deviceId'] and params['password']:
+            if is_tfm():
+                params.update(unit='tfm', lang='sk')
+            else:
+                params.update(unit='default', land='cz')
+            data = call_api(api='device-login', data=params)
             if 'err' in data or data.get('status', 0) != 1 or not data.get('PHPSESSID'):
                 display_message('Problém při přihlášení')
                 sys.exit()

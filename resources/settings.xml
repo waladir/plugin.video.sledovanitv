@@ -1,10 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <settings>
 	<category label="Přihlášení">
-                <setting label="Login" type="text" id="username" default=""/>
-                <setting label="Heslo" type="text" id="password" option="hidden" enable="!eq(-1,false)" default=""/>
-                <setting label="Device Id" type="text" id="deviceid" default="" enable="false"/>
-                <setting label="Device Password" type="text" id="devicepassword" default="" enable="false"/>
+                <setting label="Poskytovatel" type="enum" id="provider" values="SledováníTV|tfm.sk" default="0"/>
+                <setting label="Login" type="text" id="username" default="" visible="eq(-1,0)"/>
+                <setting label="Heslo" type="text" id="password" option="hidden" default="" visible="eq(-2,0)"/>
+                <setting label="Device Id" type="text" id="deviceid" default="" enable="false" visible="eq(-3,0)"/>
+                <setting label="Device Password" type="text" id="devicepassword" default="" enable="false" visible="eq(-4,0)"/>
+                <setting label="Login" type="text" id="tfm_username" default="" visible="eq(-5,1)"/>
+                <setting label="Heslo" type="text" id="tfm_password" option="hidden" default="" visible="eq(-6,1)"/>
+                <setting label="Device Id" type="text" id="tfm_deviceid" default="" enable="false" visible="eq(-7,1)"/>
+                <setting label="Device Password" type="text" id="tfm_devicepassword" default="" enable="false" visible="eq(-8,1)"/>
                 <setting label="Nová session" type="action" action="RunPlugin(plugin://plugin.video.sledovanitv?action=reset_session)"/>
                 <setting label="Znovu spárovat zařízení" type="action" action="RunPlugin(plugin://plugin.video.sledovanitv?action=pair_device)"/>
 	</category>

@@ -3,6 +3,7 @@ import sys
 import xbmcgui
 import xbmcplugin
 import xbmcaddon
+from resources.lib.provider import is_tfm
 
 from datetime import datetime
 import time
@@ -21,7 +22,7 @@ def play_stream(channelKey, epgId, fromstart=False):
     unlocked = False
     if channel['parentLocked'] == True:
         pin = str(addon.getSetting('pin'))
-        if pin in ('1621', ''): # pokud neni PIN nastaveny, nebo ma vychozi hodnotu, zobrazi se dotaz 
+        if pin in ('1621', ''): # pokud neni PIN nastaveny, nebo ma vychozi hodnotu, zobrazi se dotaz
             pin = display_dialog_pin()
             if len(str(pin)) != 4:
                 pin = '1621'
@@ -33,17 +34,22 @@ def play_stream(channelKey, epgId, fromstart=False):
         unlocked = True
 
     if epgId is None or channel['timeshift'] == False:
-        list_item = xbmcgui.ListItem(path='http://sledovanitv.cz/vlc/api-channel/' + channelKey + ".m3u8?quality=40&capabilities=h265,adaptive&PHPSESSID=" + Session().sessionid)
+        if is_tfm():
+            playlist = call_api(api='playlist', data={'format': 'm3u8', 'quality': 40, 'capabilities': stream_caps, 'PHPSESSID': Session().sessionid})
+            url = next((item.get('url') for item in playlist.get('channels', []) if item.get('id') == channelKey), None)
+        else:
+            url = 'http://sledovanitv.cz/vlc/api-channel/' + channelKey + ".m3u8?quality=40&capabilities=h265,adaptive&PHPSESSID=" + Session().sessionid
     else:
         data = call_api(api='event-timeshift', data={'format': 'm3u8', 'quality': '40', 'capabilities': stream_caps, 'eventId': epgId, 'PHPSESSID': Session().sessionid})
-        if 'err' in data or data.get('status', 0) != 1:
-            display_message('Problém při přehrání')
-            xbmcplugin.setResolvedUrl(int(sys.argv[1]), False, xbmcgui.ListItem())
-            return
-        list_item = xbmcgui.ListItem(path=data['url'])
+        url = data.get('url') if 'err' not in data and data.get('status', 0) == 1 else None
     if unlocked:
         call_api(api='pin-lock', data={'PHPSESSID': Session().sessionid})
+    if not url:
+        display_message('Problém při přehrání')
+        xbmcplugin.setResolvedUrl(int(sys.argv[1]), False, xbmcgui.ListItem())
+        return
 
+    list_item = xbmcgui.ListItem(path=url)
     prop = list_item.setProperty
     prop('inputstream', 'inputstream.adaptive')
     if kodi_version < 21: # od Kodi 21 deprecated, typ manifestu se detekuje automaticky

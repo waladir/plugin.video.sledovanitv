@@ -1,3 +1,6 @@
+v1.0.5 (7.12.2026)
+- přidání podpory pro tfm.sk (od jose1711)
+
 v1.0.4 (5.12.2026)
 - přidání videotéky
 
@@ -12,6 +15,3 @@ v1.0.2 (25.11.2026)
 v1.0.1 (23.11.2026)
 - maskování citlivých údajů při zapnutém logování
 - úprava URL na fórum
-
-v1.0.0 (22.11.2026)
-- první verze doplňku
