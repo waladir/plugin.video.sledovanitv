@@ -6,6 +6,9 @@ VOD, živé vysílání, archiv, nahrávky, vytváření playlistu a EPG pro IPT
 <a href="https://www.xbmc-kodi.cz/prispevek-sledovanitv--13614">Vlákno na fóru XBMC-Kodi.cz</a><br><br>
 </p>
 <p>
+v1.1.1 (28.12.2026)<br>
+- úprava playlistu kvůli problémum z catchupem v IPTV SC<br>
+
 v1.1.0 (14.12.2026)<br>
 - nová kategorie TV tipy (pořady z TV vysílání a seriály)<br>
 - přidání/odebrání pořadů a seriálů z oblíbených (kontextové menu)<br>
@@ -24,12 +27,4 @@ v1.0.4 (5.12.2026)<br>
 v1.0.3 (26.11.2026)<br>
 - oprava aktualizace kanálů<br>
 - přidání zobrazení zařízení s možností odstranění<br><br>
-
-v1.0.2 (25.11.2026)<br>
-- zohlednění dostupnosti zpětného přehrávání<br>
-- přehrávání u kanálů chráněných PINem<br><br>
-
-v1.0.1 (23.11.2026)<br>
-- maskování citlivých údajů při zapnutém logování<br>
-- úprava URL na fórum<br><br>
 </p>

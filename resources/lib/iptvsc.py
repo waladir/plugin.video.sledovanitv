@@ -70,11 +70,6 @@ def generate_playlist(output_file=''):
             else:
                 catchup_str = 'catchup="append" catchup-days="7" catchup-source="&catchup_start_ts={utc}&catchup_end_ts={utcend}" '
         playlist_lines.append(f'#EXTINF:-1 {catchup_str}tvg-chno="{number}" tvg-id="{name}" tvh-epg="0" tvg-logo="{logo}",{name}')
-        if not ch.get('liveOnly'):
-            playlist_lines.append('#KODIPROP:inputstream=inputstream.ffmpegdirect')
-            playlist_lines.append('#KODIPROP:inputstream.ffmpegdirect.stream_mode=timeshift')
-            playlist_lines.append('#KODIPROP:inputstream.ffmpegdirect.is_realtime_stream=true')
-        
         playlist_lines.append('#KODIPROP:mimetype=video/mp2t')
         playlist_lines.append(f'plugin://{plugin_id}/?action=iptsc_play_stream&id={ch_id}')
     try:
